@@ -536,6 +536,21 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
   }
   .btn-stripe:hover{filter:brightness(1.15)}
   .prod-card.featured .btn-stripe{background:linear-gradient(110deg,#b9f45c,#8fe134);color:#091f0a}
+  
+  .tier-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:2px 0}
+  .t-pill{
+    border:1.5px solid #c9d4c2;background:#f7f9f4;color:#17331b;
+    border-radius:9px;padding:5px 4px;min-height:38px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-size:10.5px;font-weight:720;line-height:1.1;transition:all .14s ease;
+  }
+  .t-pill strong{font-size:13px;font-weight:820;letter-spacing:-.03em}
+  .t-pill.active{background:#102914;border-color:#102914;color:var(--lime);box-shadow:0 3px 10px rgba(16,41,20,.22)}
+  .tier-pills.dark .t-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#eef4ec}
+  .tier-pills.dark .t-pill.active{background:var(--lime);border-color:var(--lime);color:#091f0a}
+  .tier-note{font-size:10.4px;color:#4f5e51;line-height:1.25}
+  .order-card .tier-note{color:#d8cceb}
+
   .fine-guarantee{
     font-size:10.5px;line-height:1.3;color:#4a584b;background:#f5f2e8;
     border:1px solid #ddd7c7;border-radius:9px;padding:6px 9px;
@@ -927,7 +942,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
               </div>
 
               <button class="appt-nudge" data-go-slide="3" type="button">
-                <span><strong>See both live samples:</strong> $149 Snapshot &amp; $1,499 Full Report</span>
+                <span><strong>See both live samples:</strong> $149 Snapshot &amp; Full Report ($1,499&ndash;$2,999)</span>
                 <span class="arr">&rarr;</span>
               </button>
             </section>
@@ -1053,12 +1068,12 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                   </div>
                 </div>
 
-                <!-- $1,499 FULL REPORT -->
+                <!-- FULL REPORT (3 SIZE TIERS) -->
                 <div class="prod-card featured">
                   <div class="prod-head">
                     <div class="prod-thumb">
-                      <span class="pt-big">$1,499</span>
-                      <span class="pt-sub">FULL PACK</span>
+                      <span class="pt-big" id="c4-full-price">$1,499</span>
+                      <span class="pt-sub" id="c4-full-sub">1&ndash;2 DOCS</span>
                     </div>
                     <div>
                       <div class="prod-top">
@@ -1066,13 +1081,18 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                         <span class="prod-margin">PDF + HTML + Excel</span>
                       </div>
                       <div class="prod-desc">
-                        <strong>Every CPT code (50&ndash;100+) &times; every carrier &times; plan type</strong>, P25/Median/P75 Negotiation Sheet, peer service gaps, facility rates &amp; editable Excel <em>Your Rate Card</em>. <span style="opacity:.8">(1 TIN, up to 10 clinicians, 1 specialty.)</span>
+                        <strong>50&ndash;100+ CPT codes &times; every carrier &times; plan type</strong>, Negotiation Sheet, peer service gaps, facility rates &amp; Excel <em>Your Rate Card</em>.
                       </div>
                     </div>
                   </div>
+                  <div class="tier-pills" role="group" aria-label="Select practice size tier">
+                    <button class="t-pill active" data-tier="1499" type="button"><span>1&ndash;2 Docs</span><strong>$1,499</strong></button>
+                    <button class="t-pill" data-tier="1999" type="button"><span>3&ndash;5 Docs</span><strong>$1,999</strong></button>
+                    <button class="t-pill" data-tier="2999" type="button"><span>6&ndash;10 Docs</span><strong>$2,999</strong></button>
+                  </div>
                   <div class="prod-actions">
-                    <button class="btn-drill" data-open-sheet="1499" type="button">Inspect $1,499 Sample &nearr;</button>
-                    <button class="btn-stripe" data-buy="1499" type="button">Buy $1,499 (Stripe) &rarr;</button>
+                    <button class="btn-drill" data-open-sheet="1499" type="button">Inspect Full Sample &nearr;</button>
+                    <button class="btn-stripe" id="c4-buy-full" data-buy="1499" type="button">Buy $1,499 (Stripe) &rarr;</button>
                   </div>
                 </div>
               </div>
@@ -1118,7 +1138,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                 <div class="rc-grid">
                   <div class="rc-box">
                     <div class="rk">Report Cost (One-Time)</div>
-                    <div class="rv">$1,499</div>
+                    <div class="rv" id="rc-cost">$1,999</div>
                     <div class="rs">Zero annual SaaS or % of upside</div>
                   </div>
                   <div class="rc-box pear">
@@ -1154,7 +1174,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                     <span class="buy-price">$149</span>
                   </div>
                   <div class="buy-meta">
-                    2-page diagnostic PDF: market percentile, estimated $/yr gap, carrier % summary &amp; 2 sample CPT lines. <strong>100% credited to $1,499 within 30 days.</strong>
+                    2-page diagnostic PDF: market percentile, estimated $/yr gap, carrier % summary &amp; 2 sample CPT lines. <strong>100% credited toward your Full Report tier within 30 days.</strong>
                   </div>
                   <button class="buy-cta secondary" data-buy="149" type="button">&#128179; Order $149 Snapshot via Stripe &rarr;</button>
                 </div>
@@ -1162,12 +1182,18 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                 <div class="buy-box hi">
                   <div class="buy-top">
                     <span class="buy-title">Full Competitive Pricing Report</span>
-                    <span class="buy-price">$1,499</span>
+                    <span class="buy-price" id="c6-full-price">$1,499</span>
+                  </div>
+                  <div class="tier-pills dark" role="group" aria-label="Select practice size tier">
+                    <button class="t-pill active" data-tier="1499" type="button"><span>1&ndash;2 Docs</span><strong>$1,499</strong></button>
+                    <button class="t-pill" data-tier="1999" type="button"><span>3&ndash;5 Docs</span><strong>$1,999</strong></button>
+                    <button class="t-pill" data-tier="2999" type="button"><span>6&ndash;10 Docs</span><strong>$2,999</strong></button>
                   </div>
                   <div class="buy-meta">
-                    Complete PDF + searchable HTML + editable Excel <em>Your Rate Card</em> across all 50&ndash;100+ specialty CPT codes, carriers &amp; plan types (1 TIN, up to 10 clinicians).
+                    PDF + HTML + Excel <em>Your Rate Card</em> (1 TIN, 1 specialty). <span style="opacity:.82">11+ docs? Book a call below.</span>
                   </div>
-                  <button class="buy-cta" data-buy="1499" type="button">&#128179; Order $1,499 Full Report via Stripe &rarr;</button>
+                  <button class="buy-cta" id="c6-buy-full" data-buy="1499" type="button">&#128179; Order $1,499 Full Report (1&ndash;2 Docs) &rarr;</button>
+                  <div class="tier-note">Tier verified by active clinicians under your Tax ID (CMS enrollment) before card capture.</div>
                 </div>
               </div>
 
@@ -1231,7 +1257,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
                   </div>
                   <div class="qa-item">
                     <b>How does the 100% Money-Back Guarantee work?</b>
-                    <p>Within 14 days of delivery, if you didn&rsquo;t find the report useful, hop on a quick 10-minute call with Ted so we understand why &mdash; and we refund 100% of your $149 or $1,499 payment.</p>
+                    <p>Within 14 days of delivery, if you didn&rsquo;t find the report useful, hop on a quick 10-minute call with Ted so we understand why &mdash; and we refund 100% of your payment ($149 Snapshot or Full Report).</p>
                   </div>
                   <button class="pill-open" data-open-sheet="qa" type="button" style="width:100%;color:#b9f45c;border-color:#b9f45c60;background:#b9f45c16">Open All 8 Doctor Q&amp;As &nearr;</button>
                 </div>
@@ -1262,7 +1288,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
       <div class="sh-head">
         <div>
           <div class="sh-title" id="t-149">$149 Practice Price Snapshot (X-Ray Sample)</div>
-          <div class="sh-sub">2-Page Diagnostic PDF &middot; 100% Credited Toward $1,499 Within 30 Days</div>
+          <div class="sh-sub">2-Page Diagnostic PDF &middot; 100% Credited Toward Your Full Report Tier Within 30 Days</div>
         </div>
         <button class="sh-close" data-close-sheet type="button" aria-label="Close">&times;</button>
       </div>
@@ -1331,13 +1357,13 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
       <div class="sh-box green">
         <div class="sh-k">100% Upgrade Credit + 100% Money-Back Guarantee</div>
         <div style="font-size:12.5px;color:#233b25;line-height:1.45">
-          Order the <strong>$149 Snapshot</strong> to verify our match against your fee schedule. Upgrade to the <strong>$1,499 Full Report</strong> within 30 days and your full $149 applies automatically (<strong>$1,350 net</strong>). Not happy? Take a quick 10-minute feedback chat with Ted within 14 days for a <strong>100% refund</strong>.
+          Order the <strong>$149 Snapshot</strong> to verify our match against your fee schedule. Upgrade to your practice&rsquo;s <strong>Full Report ($1,499 / $1,999 / $2,999)</strong> within 30 days and your full $149 applies automatically. Not happy? Take a quick 10-minute feedback chat with Ted within 14 days for a <strong>100% refund</strong>.
         </div>
       </div>
 
       <div class="sh-cta-bar">
         <button class="sh-cta-primary" data-buy="149" type="button">&#128179; Order $149 Snapshot via Stripe &rarr;</button>
-        <button class="sh-cta-sec" data-open-sheet="1499" type="button">Compare $1,499 Sample &rarr;</button>
+        <button class="sh-cta-sec" data-open-sheet="1499" type="button">Compare Full Report Sample &rarr;</button>
       </div>
     </div>
   </dialog>
@@ -1347,8 +1373,8 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
     <div class="sheet">
       <div class="sh-head">
         <div>
-          <div class="sh-title" id="t-1499">$1,499 Competitive Pricing Report (Sample)</div>
-          <div class="sh-sub">Full PDF + Searchable HTML + Editable Excel Workbook &middot; 1 TIN, Up to 10 Clinicians</div>
+          <div class="sh-title" id="t-1499">Full Competitive Pricing Report (Sample)</div>
+          <div class="sh-sub">1&ndash;2 Docs: $1,499 &middot; 3&ndash;5 Docs: $1,999 &middot; 6&ndash;10 Docs: $2,999 (1 TIN, 1 Specialty)</div>
         </div>
         <button class="sh-close" data-close-sheet type="button" aria-label="Close">&times;</button>
       </div>
@@ -1450,7 +1476,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
       </div>
 
       <div class="sh-cta-bar">
-        <button class="sh-cta-primary" data-buy="1499" type="button">&#128179; Order $1,499 Full Report via Stripe &rarr;</button>
+        <button class="sh-cta-primary" id="sh1499-buy-btn" data-buy="1499" type="button">&#128179; Order $1,499 Full Report (1&ndash;2 Docs) &rarr;</button>
         <a class="sh-cta-sec" href="https://pricing.pear.doctor/report" target="_blank" rel="noopener">Full Web Sample &nearr;</a>
       </div>
     </div>
@@ -1546,10 +1572,10 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
 
       <div class="sh-box"><div class="sh-k">1. Why would an insurer negotiate with a small 1&ndash;10 doctor practice?</div><p style="font-size:13px;line-height:1.45">Insurers rarely grant blanket percentage raises, but they DO adjust targeted high-volume CPT codes when shown you sit materially below local independent peers &mdash; because losing your clinic pushes their members to hospital-owned systems that cost them 40%&ndash;150% more.</p></div>
       <div class="sh-box"><div class="sh-k">2. Do you need access to my EHR, clearinghouse, or patient files?</div><p style="font-size:13px;line-height:1.45">No. Zero EHR access, zero BAA, and zero patient data. Every figure is compiled from public federal Transparency in Coverage payer machine-readable files (MRFs), CMS Medicare utilization counts, and NPPES/PECOS records.</p></div>
-      <div class="sh-box"><div class="sh-k">3. What&rsquo;s the difference between the $149 Snapshot and $1,499 Full Report?</div><p style="font-size:13px;line-height:1.45">The <strong>$149 Snapshot</strong> is a 2-page diagnostic showing your market percentile, estimated $/yr gap, carrier % summary, and 2 preview CPT lines. The <strong>$1,499 Full Report</strong> unlocks all 50&ndash;100+ CPT codes across every carrier and plan type, full P25/Median/P75 Negotiation Sheet, peer service gaps, facility rates, and the editable Excel <em>Your Rate Card</em>. 100% of your $149 credits toward $1,499 within 30 days.</p></div>
+      <div class="sh-box"><div class="sh-k">3. What&rsquo;s the difference between the $149 Snapshot and $1,499 Full Report?</div><p style="font-size:13px;line-height:1.45">The <strong>$149 Snapshot</strong> is a 2-page diagnostic showing your market percentile, estimated $/yr gap, carrier % summary, and 2 preview CPT lines. The <strong>Full Report</strong> (<strong>$1,499</strong> for 1&ndash;2 docs, <strong>$1,999</strong> for 3&ndash;5 docs, <strong>$2,999</strong> for 6&ndash;10 docs; 1 TIN, 1 specialty) unlocks all 50&ndash;100+ CPT codes across every carrier and plan type, full P25/Median/P75 Negotiation Sheet, peer service gaps, facility rates, and the editable Excel <em>Your Rate Card</em>. 100% of your $149 credits toward your tier within 30 days.</p></div>
       <div class="sh-box"><div class="sh-k">4. What about &ldquo;ghost rates&rdquo; in raw federal payer files?</div><p style="font-size:13px;line-height:1.45">Raw federal MRF files are notoriously messy (filled with $0 rows, non-applicable specialties, and inactive groups). Pear cleans ghost rates, verifies active TIN/NPI matching, separates hospital contracts from independent peers, and clearly marks every limit and date.</p></div>
       <div class="sh-box"><div class="sh-k">5. What if major Florida payers don&rsquo;t publish my practice&rsquo;s rates?</div><p style="font-size:13px;line-height:1.45">We authorize your card on Stripe without capturing until we confirm your TIN/NPI coverage in Florida commercial payer files. If coverage is missing or too thin, we void the authorization at $0 cost to you.</p></div>
-      <div class="sh-box"><div class="sh-k">6. How does the 100% Money-Back Guarantee work?</div><p style="font-size:13px;line-height:1.45">If you aren&rsquo;t satisfied with your $149 Snapshot or $1,499 Full Report for any reason within 14 days of delivery, just schedule a quick 10-minute conversation with Ted to tell us why it missed the mark for your practice &mdash; and we&rsquo;ll refund 100% of your payment.</p></div>
+      <div class="sh-box"><div class="sh-k">6. How does the 100% Money-Back Guarantee work?</div><p style="font-size:13px;line-height:1.45">If you aren&rsquo;t satisfied with your $149 Snapshot or Full Report ($1,499&ndash;$2,999) for any reason within 14 days of delivery, just schedule a quick 10-minute conversation with Ted to tell us why it missed the mark for your practice &mdash; and we&rsquo;ll refund 100% of your payment.</p></div>
       <div class="sh-box"><div class="sh-k">7. Does buying a report change how Pear ranks doctors for patients?</div><p style="font-size:13px;line-height:1.45">Never. Pear&rsquo;s constitution strictly forbids paid ranking, badges, or sponsored placement. Your B2B pricing report lives on <code>pricing.pear.doctor</code>, completely walled off from patient search.</p></div>
       <div class="sh-box"><div class="sh-k">8. Is my practice&rsquo;s custom report kept private?</div><p style="font-size:13px;line-height:1.45">Yes. Sample reports use illustrative placeholder data. Your real practice report is never hosted on a public web page &mdash; it is delivered privately to your verified work email.</p></div>
 
@@ -1580,11 +1606,24 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
      ========================================================================= */
   const CONFIG = {
     stripe149Url: "",     // Paste live Stripe Payment Link for $149 Snapshot
-    stripe1499Url: "",    // Paste live Stripe Payment Link for $1,499 Full Report
+    stripe1499Url: "",    // Paste live Stripe Payment Link for $1,499 Full Report (1-2 Docs)
+    stripe1999Url: "",    // Paste live Stripe Payment Link for $1,999 Full Report (3-5 Docs)
+    stripe2999Url: "",    // Paste live Stripe Payment Link for $2,999 Full Report (6-10 Docs)
     calendlyUrl: "https://pricing.pear.doctor/request#book", // Replace with your finished Calendly 20-min link
     aiPhoneDisplay: "(305) 555-0199", // Replace with your thanks.io local 305 AI number
     aiPhoneTel: "+13055550199",
     contactEmail: "ted@pear.care"
+  };
+
+  const TIERS = {
+    '149':  { price:'$149',   band:'Any Size',  name:'Practice Price Snapshot (2-Page X-Ray)', cfgKey:'stripe149Url',
+              desc:'2-page diagnostic PDF (percentile, $/yr gap, carrier % summary, 2 preview CPT lines). 100% credited toward your Full Report tier within 30 days.' },
+    '1499': { price:'$1,499', band:'1–2 Docs',  name:'Full Competitive Pricing Report (1–2 Docs)', cfgKey:'stripe1499Url',
+              desc:'Complete PDF + searchable HTML + editable Excel Your Rate Card (1 TIN, 1–2 clinicians, 1 specialty). Tier verified via CMS enrollment before capture.' },
+    '1999': { price:'$1,999', band:'3–5 Docs',  name:'Full Competitive Pricing Report (3–5 Docs)', cfgKey:'stripe1999Url',
+              desc:'Complete PDF + searchable HTML + editable Excel Your Rate Card (1 TIN, 3–5 clinicians, 1 specialty). Tier verified via CMS enrollment before capture.' },
+    '2999': { price:'$2,999', band:'6–10 Docs', name:'Full Competitive Pricing Report (6–10 Docs)', cfgKey:'stripe2999Url',
+              desc:'Complete PDF + searchable HTML + editable Excel Your Rate Card (1 TIN, 6–10 clinicians, 1 specialty). Tier verified via CMS enrollment before capture.' }
   };
 
   const el = id => document.getElementById(id);
@@ -1644,22 +1683,33 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
     if(box) box.scrollTop = 0;
   }
 
+  let selectedFullTier = '1499';
+  function setFullTier(tKey){
+    if(!TIERS[tKey] || tKey === '149') return;
+    selectedFullTier = tKey;
+    const t = TIERS[tKey];
+    document.querySelectorAll('.t-pill[data-tier]').forEach(p => p.classList.toggle('active', p.dataset.tier === tKey));
+    if(el('c4-full-price')) el('c4-full-price').textContent = t.price;
+    if(el('c4-full-sub')) el('c4-full-sub').textContent = t.band.toUpperCase();
+    if(el('c4-buy-full')){ el('c4-buy-full').dataset.buy = tKey; el('c4-buy-full').textContent = 'Buy ' + t.price + ' (Stripe) →'; }
+    if(el('c6-full-price')) el('c6-full-price').textContent = t.price;
+    if(el('c6-buy-full')){ el('c6-buy-full').dataset.buy = tKey; el('c6-buy-full').textContent = '💳 Order ' + t.price + ' Full Report (' + t.band + ') →'; }
+    if(el('sh1499-buy-btn')){ el('sh1499-buy-btn').dataset.buy = tKey; el('sh1499-buy-btn').textContent = '💳 Order ' + t.price + ' Full Report (' + t.band + ') →'; }
+  }
+  document.querySelectorAll('.t-pill[data-tier]').forEach(p => p.addEventListener('click', () => setFullTier(p.dataset.tier)));
+
   function openCheckout(prodKey, from){
-    selectedProduct = prodKey === '149' ? '149' : '1499';
-    const directUrl = selectedProduct === '149' ? CONFIG.stripe149Url : CONFIG.stripe1499Url;
+    selectedProduct = TIERS[prodKey] ? prodKey : selectedFullTier;
+    const t = TIERS[selectedProduct];
+    const directUrl = CONFIG[t.cfgKey];
     if(directUrl && directUrl.startsWith('http')){
       window.open(directUrl, '_blank', 'noopener');
       return;
     }
-    const isSnap = selectedProduct === '149';
-    el('chk-name').textContent = isSnap ? 'Practice Price Snapshot (2-Page X-Ray)' : 'Full Competitive Pricing Report';
-    el('chk-price').textContent = isSnap ? '$149' : '$1,499';
-    el('chk-desc').textContent = isSnap
-      ? '2-page diagnostic PDF (percentile, $/yr gap, carrier % summary, 2 preview CPT lines). 100% credited to $1,499 within 30 days.'
-      : 'Complete PDF + searchable HTML + editable Excel Your Rate Card (1 TIN, up to 10 clinicians, 1 specialty).';
-    el('chk-submit').textContent = isSnap
-      ? '🔒 Continue to Stripe Checkout ($149) →'
-      : '🔒 Continue to Stripe Checkout ($1,499) →';
+    el('chk-name').textContent = t.name;
+    el('chk-price').textContent = t.price;
+    el('chk-desc').textContent = t.desc;
+    el('chk-submit').textContent = '🔒 Continue to Stripe Checkout (' + t.price + ') →';
     el('chk-status').classList.remove('show');
     seeSheet('checkout', from);
   }
@@ -1669,7 +1719,7 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
     const prac = el('f-practice').value.trim();
     const npi = el('f-npi').value.trim();
     const email = el('f-email').value.trim();
-    const price = selectedProduct === '149' ? '$149 Snapshot' : '$1,499 Full Report';
+    const price = TIERS[selectedProduct].price + ' ' + TIERS[selectedProduct].name;
     const mailSubj = encodeURIComponent('Pear Care Order — ' + price + ' (' + prac + ')');
     const mailBody = encodeURIComponent(
       'Hi Ted,\n\nI would like to order the ' + price + '.\n\nPractice: ' + prac + '\nPhysician / NPI: ' + npi + '\nWork Email: ' + email + '\n'
@@ -1829,9 +1879,9 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
 
   // ================= CARD 5 INTERACTIVE SMALL-PRACTICE PAYBACK =================
   const SIZES = {
-    solo:  { idx:0, title:'1–2 DOC CLINIC · ILLUSTRATIVE', mult:'12× Year-1 ROI', lift:'+$18,000 / yr', brk:'Just <strong>+$15/visit</strong> raised on <strong>24 commercial visits/wk</strong> (×50 wks)', pay:'Full $1,499 report pays back in ~21 business days', gap:'10%–17%' },
-    small: { idx:1, title:'3–5 DOC CLINIC · ILLUSTRATIVE', mult:'22× Year-1 ROI', lift:'+$33,600 / yr', brk:'Just <strong>+$16/visit</strong> raised on <strong>42 commercial visits/wk</strong> (×50 wks)', pay:'Full $1,499 report pays back in ~11 business days', gap:'12%–18%' },
-    mid:   { idx:2, title:'6–10 DOC GROUP · ILLUSTRATIVE', mult:'51× Year-1 ROI', lift:'+$76,500 / yr', brk:'Just <strong>+$18/visit</strong> raised on <strong>85 commercial visits/wk</strong> (×50 wks)', pay:'Full $1,499 report pays back in ~5 business days', gap:'14%–21%' }
+    solo:  { idx:0, tier:'1499', cost:'$1,499', title:'1–2 DOC CLINIC · ILLUSTRATIVE', mult:'12× Year-1 ROI', lift:'+$18,000 / yr', brk:'Just <strong>+$15/visit</strong> raised on <strong>24 commercial visits/wk</strong> (×50 wks)', pay:'Full $1,499 report pays back in ~21 business days', gap:'10%–17%' },
+    small: { idx:1, tier:'1999', cost:'$1,999', title:'3–5 DOC CLINIC · ILLUSTRATIVE', mult:'17× Year-1 ROI', lift:'+$33,600 / yr', brk:'Just <strong>+$16/visit</strong> raised on <strong>42 commercial visits/wk</strong> (×50 wks)', pay:'Full $1,999 report pays back in ~15 business days', gap:'12%–18%' },
+    mid:   { idx:2, tier:'2999', cost:'$2,999', title:'6–10 DOC GROUP · ILLUSTRATIVE', mult:'25× Year-1 ROI', lift:'+$76,500 / yr', brk:'Just <strong>+$18/visit</strong> raised on <strong>85 commercial visits/wk</strong> (×50 wks)', pay:'Full $2,999 report pays back in ~10 business days', gap:'14%–21%' }
   };
   const keys = ['solo','small','mid'];
   const pills = [...document.querySelectorAll('.v-pill')];
@@ -1847,6 +1897,8 @@ Artwork adapted from Microsoft Fluent Emoji, licensed under MIT.
     el('rc-break').innerHTML = d.brk;
     el('rc-payback').textContent = d.pay;
     el('rc-gap').textContent = d.gap;
+    if(el('rc-cost')) el('rc-cost').textContent = d.cost;
+    setFullTier(d.tier);
   }
   pills.forEach(p => p.addEventListener('click', () => setSize(p.dataset.size)));
   slider.addEventListener('input', () => setSize(keys[Number(slider.value)]));
